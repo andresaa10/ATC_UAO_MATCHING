@@ -52,7 +52,7 @@ def obtener_categoria_tematica(skill: str) -> str:
 
 # Lee el CSV en el momento en que se importa el archivo
 try:
-    ruta_csv = "/content/vacantes_uao.csv"
+    ruta_csv = "vacantes_uao.csv" if os.path.exists("vacantes_uao.csv") else "/content/vacantes_uao.csv"
     if os.path.exists(ruta_csv):
         df_vacantes = pd.read_csv(ruta_csv)
         vacantes_temp = []
